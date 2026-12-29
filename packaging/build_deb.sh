@@ -12,7 +12,7 @@ mkdir -p "$OUT" "$STAGE/DEBIAN" "$STAGE/usr/bin" "$STAGE/usr/lib/$NAME/czdecklin
   "$STAGE/usr/share/APPLaunch/applications" "$STAGE/usr/share/APPLaunch/icons" "$STAGE/usr/share/doc/$NAME"
 install -m 644 "$DIR"/czdecklink/*.py "$STAGE/usr/lib/$NAME/czdecklink/"
 for f in setup_bt.sh bt_bridge.py setup_usb.sh remove_bt.sh remove_usb.sh; do
-  install -m 644 "$DIR/../app/src/main/assets/$f" "$STAGE/usr/lib/$NAME/scripts/$f"
+  install -m 644 "$DIR/scripts/$f" "$STAGE/usr/lib/$NAME/scripts/$f"
 done
 cat > "$STAGE/usr/bin/$NAME" <<'EOF'
 #!/usr/bin/env python3

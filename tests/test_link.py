@@ -98,8 +98,8 @@ class Privileged(Sandbox):
         self.assertEqual((ok, message), (False, "Wrong password"))
         self.assertNotIn("echo hello", self.calls.read_text())
 
-    def test_setup_scripts_are_the_ones_the_phone_app_installs(self):
-        assets = ROOT.parent / "app" / "src" / "main" / "assets"
+    def test_setup_scripts_are_complete(self):
+        assets = ROOT / "scripts"
         bluetooth = system.script("bluetooth")
         self.assertIn((assets / "bt_bridge.py").read_text(), bluetooth)
         self.assertNotIn("@BRIDGE@", bluetooth)

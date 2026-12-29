@@ -12,9 +12,8 @@ from pathlib import Path
 
 SSH_KEY_DIR = Path("/etc/ssh")
 USB_UNIT = Path("/etc/systemd/system/czdeck-usb.service")
-# Installed beside the package; in the source tree they are the phone app's own assets.
-_PACKAGED = Path(__file__).resolve().parent.parent / "scripts"
-SCRIPT_DIR = _PACKAGED if _PACKAGED.is_dir() else Path(__file__).resolve().parents[2] / "app" / "src" / "main" / "assets"
+# The same relative place in the source tree and in the installed package.
+SCRIPT_DIR = Path(__file__).resolve().parent.parent / "scripts"
 
 # Announces the Cardputer on the local network so the phone app can list it.
 ADVERT = Path("/etc/avahi/services/czdeck.service")

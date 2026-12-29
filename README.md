@@ -17,6 +17,17 @@ Removing the package leaves what you switched on. To stop the announcement: `sud
 
 `cz-deck-link --status` prints the same details over SSH.
 
+## Build and test
+
+```bash
+bash packaging/build_deb.sh        # writes dist/cz-deck-link_<version>_arm64.deb
+python3 -B -m unittest discover -s tests
+```
+
+`scripts/` holds the Bluetooth and USB setup steps. The CZ Deck app ships its own copy, so change both together.
+
+Neither this program nor its Bluetooth and USB setup has been tested on a real Cardputer yet.
+
 ## Licence
 
 Copyright (C) 2026 Konstantinos Kourtis. GPL-3.0-or-later; see [LICENSE](LICENSE).

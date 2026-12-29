@@ -58,6 +58,24 @@ class Status(Sandbox):
             self.assertEqual([k for k, _ in system.read_status().fingerprints], ["ED25519", "ECDSA", "RSA"])
 
 
+class Findable(Sandbox):
+    def test_status_says_whether_phones_can_find_it(self):
+        advert = self.tmp / "czdeck.service"
+        with mock.patch.object(system, "ADVERT", advert), mock.patch.object(system, "_active", return_value=True), mock.patch.object(system, "SSH_KEY_DIR", self.tmp):
+            self.assertFalse(system.read_status().findable)
+            advert.write_text("x")
+            self.assertTrue(system.read_status().findable)
+
+    def test_turning_on_ssh_also_announces_the_cardputer(self):
+        import xml.dom.minidom
+        script = system.script("ssh")
+        self.assertIn(str(system.ADVERT), script)
+        advert = script.split("<<'CZ_XML'\n", 1)[1].split("CZ_XML", 1)[0]
+        doc = xml.dom.minidom.parseString(advert)
+        self.assertIn("Cardputer Zero", doc.getElementsByTagName("name")[0].firstChild.data)
+        self.assertEqual(doc.getElementsByTagName("type")[0].firstChild.data, "_ssh._tcp")
+
+
 class Privileged(Sandbox):
     def setUp(self):
         super().setUp()
@@ -92,7 +110,7 @@ class Privileged(Sandbox):
 
 class Keys(Sandbox):
     def make(self, **status):
-        values = dict(hostname="cz.local", user="pi", addresses=["192.168.1.5"], ssh=False, bluetooth=False, usb=False,
+        values = dict(hostname="cz.local", user="pi", addresses=["192.168.1.5"], ssh=False, bluetooth=False, usb=False, findable=False,
                       fingerprints=[("ED25519", "SHA256:" + "a" * 43)])
         values.update(status)
         ran = []
@@ -119,6 +137,21 @@ class Keys(Sandbox):
             link, ran = self.make(**state)
             self.type(link, key, "x", "ENTER")
             self.assertEqual(ran[0][0], system.script(name), name)
+
+    def test_s_is_offered_until_ssh_is_on_and_announced(self):
+        for state, offered in (({}, True), ({"ssh": True}, True), ({"ssh": True, "findable": True}, False)):
+            link, _ = self.make(**state)
+            self.type(link, "s")
+            self.assertEqual(link.mode == "PASSWORD", offered, state)
+
+    def test_p_reopens_pairing_only_while_bluetooth_is_on(self):
+        link, ran = self.make()
+        self.type(link, "p")
+        self.assertEqual(link.mode, "STATUS")
+        link, ran = self.make(bluetooth=True)
+        self.type(link, "p", "x", "ENTER")
+        self.assertIn("/run/czdeck-bt-pair", ran[0][0])
+        self.assertIn("restart czdeck-bt", ran[0][0])
 
     def test_password_screen_says_what_will_happen_in_plain_words(self):
         for name, words in (("ssh", "turn on SSH"), ("bluetooth", "set up Bluetooth"), ("remove_bluetooth", "remove Bluetooth"),

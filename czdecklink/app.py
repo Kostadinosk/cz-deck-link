@@ -16,7 +16,8 @@ from . import __version__, gfx, system
 
 _SHIFTED = (gfx.KEY_LEFTSHIFT, gfx.KEY_RIGHTSHIFT)
 ACTIONS = {"ssh": "turn on SSH", "bluetooth": "set up Bluetooth", "remove_bluetooth": "remove Bluetooth",
-           "usb": "set up USB", "remove_usb": "remove USB"}
+           "usb": "set up USB", "remove_usb": "remove USB",
+           "announce": "let your phone find it", "pair": "pair a phone"}
 
 
 class LinkApp:
@@ -75,8 +76,10 @@ class LinkApp:
             return False
         if key in ("q", "ESC", "4"):
             return True
-        if key == "s" and not self.status.ssh:
-            self._ask("ssh")
+        if key == "s" and not (self.status.ssh and self.status.findable):
+            self._ask("announce" if self.status.ssh else "ssh")
+        elif key == "p" and self.status.bluetooth:
+            self._ask("pair")
         elif key == "b":
             self._ask("remove_bluetooth" if self.status.bluetooth else "bluetooth")
         elif key == "u":
@@ -115,7 +118,8 @@ class LinkApp:
             c.draw_text(8, 110 + i * 24, value, gfx.COL_TEXT, max_chars=50)
         if self.message:
             c.draw_text(8, 144, self.message, gfx.COL_YELLOW, max_chars=50)
-        hints = ([] if s.ssh else ["s:SSH"]) + ["b:Bluetooth", "u:USB", "r:Refresh", "q:Quit"]
+        hints = [] if s.ssh and s.findable else ["s:Find" if s.ssh else "s:SSH"]
+        hints += ["b:BT"] + (["p:Pair"] if s.bluetooth else []) + ["u:USB", "r:Refresh", "q:Quit"]
         c.draw_text(4, 158, "  ".join(hints), gfx.COL_CYAN, max_chars=52)
         return c
 

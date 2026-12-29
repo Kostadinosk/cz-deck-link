@@ -47,8 +47,9 @@ if __name__ == "__main__":
     icon(ROOT / "packaging" / "icon.png", 64)
     # Example values, not a real device.
     example = system.Status(
-        "cardputerzero.local", "pi", ["192.168.1.42"], True, False, False,
+        "cardputerzero.local", "pi", ["192.168.1.42"], True, True, False,
         [("ED25519", "SHA256:Zk3example9Qm1vT7cLpYw2Rb8HnAa0dUe5sGfJxKoI"), ("ECDSA", "SHA256:p4EXAMPLEx7Lr2QsVd9TnBc6MwHaY1jUz8FgKoR3eXi")],
+        findable=True,
     )
     link = app.LinkApp(read_status=lambda: example)
     png(ROOT / "screenshots" / "status.png", link.render().to_bgra32())

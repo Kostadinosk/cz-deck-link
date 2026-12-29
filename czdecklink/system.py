@@ -16,10 +16,33 @@ USB_UNIT = Path("/etc/systemd/system/czdeck-usb.service")
 _PACKAGED = Path(__file__).resolve().parent.parent / "scripts"
 SCRIPT_DIR = _PACKAGED if _PACKAGED.is_dir() else Path(__file__).resolve().parents[2] / "app" / "src" / "main" / "assets"
 
+# Announces the Cardputer on the local network so the phone app can list it.
+ADVERT = Path("/etc/avahi/services/czdeck.service")
+
+PAIR = """set -e
+: > /run/czdeck-bt-pair
+systemctl restart czdeck-bt.service
+echo "Pair your phone within 3 minutes."
+"""
+
 ENABLE_SSH = """set -e
 command -v sshd >/dev/null || apt-get -y -o DPkg::Lock::Timeout=120 install --no-install-recommends openssh-server
 systemctl enable --now ssh
-echo "SSH is on."
+command -v avahi-daemon >/dev/null || apt-get -y -o DPkg::Lock::Timeout=120 install --no-install-recommends avahi-daemon
+mkdir -p /etc/avahi/services
+cat > /etc/avahi/services/czdeck.service <<'CZ_XML'
+<?xml version="1.0" standalone='no'?>
+<!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+<service-group>
+  <name replace-wildcards="yes">Cardputer Zero (%h)</name>
+  <service>
+    <type>_ssh._tcp</type>
+    <port>22</port>
+  </service>
+</service-group>
+CZ_XML
+systemctl enable --now avahi-daemon
+echo "SSH is on. Your phone can find this Cardputer."
 """
 
 
@@ -32,6 +55,7 @@ class Status:
     bluetooth: bool = False
     usb: bool = False
     fingerprints: list[tuple[str, str]] = field(default_factory=list)
+    findable: bool = False
 
 
 def _output(*cmd: str) -> str:
@@ -62,13 +86,16 @@ def read_status() -> Status:
         ssh=_active("ssh"),
         bluetooth=_active("czdeck-bt"),
         usb=USB_UNIT.is_file(),
+        findable=ADVERT.is_file() and _active("avahi-daemon"),
         fingerprints=fingerprints,
     )
 
 
 def script(name: str) -> str:
-    if name == "ssh":
+    if name in ("ssh", "announce"):
         return ENABLE_SSH
+    if name == "pair":
+        return PAIR
     if name == "bluetooth":
         return (SCRIPT_DIR / "setup_bt.sh").read_text().replace("@BRIDGE@", (SCRIPT_DIR / "bt_bridge.py").read_text())
     file = {"usb": "setup_usb.sh", "remove_bluetooth": "remove_bt.sh", "remove_usb": "remove_usb.sh"}[name]

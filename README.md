@@ -1,0 +1,15 @@
+# CZ Deck Link
+
+Runs on the Cardputer Zero and gets it ready for the **CZ Deck** Android app.
+
+| Key | Action |
+|---|---|
+| `s` | Turn on SSH (shown only while it is off) |
+| `b` | Set up or remove the Bluetooth bridge. After setup, pair your phone within 3 minutes. |
+| `u` | Set up or remove USB networking. Reboot afterwards. |
+| `r` | Refresh |
+| `q` / `Esc` / `4` | Quit |
+
+Every change asks for your sudo password. When the phone app first connects, compare the key it shows with the one on this screen.
+
+`cz-deck-link --status` prints the same details over SSH. Licence: MIT.

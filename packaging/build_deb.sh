@@ -42,7 +42,7 @@ Version: $VERSION
 Section: admin
 Priority: optional
 Architecture: arm64
-Maintainer: Kostadinosk <Kostadinosk@users.noreply.github.com>
+Maintainer: Konstantinos Kourtis <Kostadinosk@users.noreply.github.com>
 Installed-Size: $(du -sk "$STAGE/usr" | cut -f1)
 Depends: python3 (>= 3.9), sudo, openssh-client
 Recommends: openssh-server

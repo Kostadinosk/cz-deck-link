@@ -2,7 +2,7 @@ Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: cz-deck-link
 
 Files: *
-Copyright: 2026 Kostadinosk
+Copyright: 2026 Konstantinos Kourtis
 License: GPL-3.0-or-later
  This program is free software: you can redistribute it and/or modify it under
  the terms of the GNU General Public License as published by the Free Software

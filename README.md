@@ -16,4 +16,4 @@ Every change asks for your sudo password. When the phone app first connects, com
 
 ## Licence
 
-Copyright (C) 2026 Kostadinosk. GPL-3.0-or-later; see [LICENSE](LICENSE).
+Copyright (C) 2026 Konstantinos Kourtis. GPL-3.0-or-later; see [LICENSE](LICENSE).

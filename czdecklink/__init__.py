@@ -1,3 +1,3 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 Kostadinosk
+# Copyright (C) 2026 Konstantinos Kourtis
 __version__ = "0.1.1"

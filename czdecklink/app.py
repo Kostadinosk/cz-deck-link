@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 Kostadinosk
+# Copyright (C) 2026 Konstantinos Kourtis
 """CZ Deck Link: shows how to connect the CZ Deck phone app and switches on what it needs."""
 
 from __future__ import annotations

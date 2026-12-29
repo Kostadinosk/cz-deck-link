@@ -1,18 +1,34 @@
 {
   "package_name": "cz-deck-link",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "app_name": "CZ Deck Link",
   "bin_name": "cz-deck-link",
   "description": "Connect the CZ Deck Android app to your Cardputer Zero",
   "store": {
     "summary": "Connect the CZ Deck Android app over Wi-Fi, Bluetooth or USB",
     "description": "Companion for the CZ Deck Android app (installed on your phone separately). Shows the address and SSH key fingerprint to check on the phone, and turns on SSH, Bluetooth or USB networking when you press a key and enter your sudo password. Bluetooth installs a small root service (czdeck-bt) that forwards to SSH. USB mode edits the boot config and takes over the right-hand USB-C port. Both can be removed from the same screen.",
-    "categories": ["System Tools"],
-    "screenshots": ["screenshots/status.png", "screenshots/password.png"],
+    "categories": [
+      "System Tools"
+    ],
+    "screenshots": [
+      "screenshots/status.png",
+      "screenshots/password.png"
+    ],
     "icon": "packaging/store-icon.png",
-    "license": "MIT",
-    "author": {"github": "Kostadinosk", "display_name": "Kostadinosk"},
+    "license": "GPL-3.0-or-later",
+    "author": {
+      "github": "Kostadinosk",
+      "display_name": "Kostadinosk"
+    },
     "share_code": "LINK",
-    "permissions": {"camera": false, "microphone": false, "imu": false, "network": true, "additional_hardware": false, "background_service": true, "external_display": false}
+    "permissions": {
+      "camera": false,
+      "microphone": false,
+      "imu": false,
+      "network": true,
+      "additional_hardware": false,
+      "background_service": true,
+      "external_display": false
+    }
   }
 }

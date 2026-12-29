@@ -1,4 +1,6 @@
-"""320x170 framebuffer drawing and keyboard input (from CZ Batch Store, MIT)."""
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Kostadinosk
+"""320x170 framebuffer drawing and keyboard input (from CZ Batch Store)."""
 
 from __future__ import annotations
 

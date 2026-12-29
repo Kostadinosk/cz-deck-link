@@ -35,6 +35,7 @@ Terminal=false
 Categories=System;
 EOF
 install -m 644 "$DIR/README.md" "$STAGE/usr/share/doc/$NAME/README.md"
+install -m 644 "$DIR/packaging/copyright" "$STAGE/usr/share/doc/$NAME/copyright"
 cat > "$STAGE/DEBIAN/control" <<EOF
 Package: $NAME
 Version: $VERSION

@@ -162,5 +162,16 @@ class Package(Sandbox):
         self.assertGreater(int(got.stdout or 0), 500, got.stderr)
 
 
+    def test_package_and_listing_are_gpl(self):
+        subprocess.run(["bash", str(ROOT / "packaging" / "build_deb.sh"), str(self.tmp)], check=True, capture_output=True)
+        out = self.tmp / "root"
+        subprocess.run(["dpkg-deb", "-x", str(self.tmp / f"cz-deck-link_{__version__}_arm64.deb"), str(out)], check=True)
+        notice = (out / "usr/share/doc/cz-deck-link/copyright").read_text()
+        self.assertIn("GPL-3.0-or-later", notice)
+        self.assertIn("/usr/share/common-licenses/GPL-3", notice)
+        self.assertIn("GNU GENERAL PUBLIC LICENSE", (ROOT / "LICENSE").read_text())
+        self.assertEqual(json.loads((ROOT / "app-builder.json").read_text())["store"]["license"], "GPL-3.0-or-later")
+
+
 if __name__ == "__main__":
     unittest.main()

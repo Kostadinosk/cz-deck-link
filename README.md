@@ -12,4 +12,8 @@ Runs on the Cardputer Zero and gets it ready for the **CZ Deck** Android app.
 
 Every change asks for your sudo password. When the phone app first connects, compare the key it shows with the one on this screen.
 
-`cz-deck-link --status` prints the same details over SSH. Licence: MIT.
+`cz-deck-link --status` prints the same details over SSH.
+
+## Licence
+
+Copyright (C) 2026 Kostadinosk. GPL-3.0-or-later; see [LICENSE](LICENSE).

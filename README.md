@@ -1,6 +1,40 @@
+<div align="center">
+
+<img src="packaging/store-icon.png" width="96" alt="CZ Deck Link icon">
+
 # CZ Deck Link
 
-Runs on the Cardputer Zero and gets it ready for the **CZ Deck** Android app.
+**Gets your Cardputer Zero ready for the CZ Deck Android app.**
+
+[![Downloads](https://img.shields.io/github/downloads/Kostadinosk/cz-deck-link/total?logo=github)](https://github.com/Kostadinosk/cz-deck-link/releases)
+[![Release](https://img.shields.io/github/v/release/Kostadinosk/cz-deck-link)](https://github.com/Kostadinosk/cz-deck-link/releases/latest)
+[![Stars](https://img.shields.io/github/stars/Kostadinosk/cz-deck-link?style=flat&logo=github)](https://github.com/Kostadinosk/cz-deck-link/stargazers)
+[![Forks](https://img.shields.io/github/forks/Kostadinosk/cz-deck-link?style=flat)](https://github.com/Kostadinosk/cz-deck-link/forks)
+[![Issues](https://img.shields.io/github/issues/Kostadinosk/cz-deck-link)](https://github.com/Kostadinosk/cz-deck-link/issues)
+[![Last commit](https://img.shields.io/github/last-commit/Kostadinosk/cz-deck-link)](https://github.com/Kostadinosk/cz-deck-link/commits/main)
+
+![Version](https://img.shields.io/badge/version-0.2.0-brightgreen)
+![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue)
+![Platform](https://img.shields.io/badge/Cardputer%20Zero-arm64-teal)
+![Python](https://img.shields.io/badge/python-3.9%2B-yellow?logo=python&logoColor=white)
+
+</div>
+
+> [!NOTE]
+> Neither this program nor its Bluetooth and USB setup has been tested on a real Cardputer Zero yet. Submitted to the Cardputer Store and [awaiting review](https://github.com/CardputerZero/packages/pull/2102).
+
+## Install
+
+On the Cardputer Zero:
+
+```bash
+wget https://raw.githubusercontent.com/Kostadinosk/cz-deck-link/main/dist/cz-deck-link_0.2.0_arm64.deb
+sudo apt install ./cz-deck-link_0.2.0_arm64.deb
+```
+
+Then open **CZ Deck Link** from the launcher and [CZ Deck](https://github.com/Kostadinosk/cz-deck) on your phone.
+
+## Keys
 
 | Key | Action |
 |---|---|
@@ -17,7 +51,7 @@ Removing the package leaves what you switched on. To stop the announcement: `sud
 
 `cz-deck-link --status` prints the same details over SSH.
 
-## Build and test
+## Development
 
 ```bash
 bash packaging/build_deb.sh        # writes dist/cz-deck-link_<version>_arm64.deb
@@ -27,6 +61,14 @@ python3 -B -m unittest discover -s tests
 `scripts/` holds the Bluetooth and USB setup steps. The CZ Deck app ships its own copy, so change both together.
 
 Neither this program nor its Bluetooth and USB setup has been tested on a real Cardputer yet.
+
+## Related projects
+
+| Project | What it does | Runs on |
+|---|---|---|
+| [CZ Batch Store](https://github.com/Kostadinosk/cz-batch-store) | Install, upgrade and remove many Store apps at once | Cardputer Zero |
+| [CZ Deck](https://github.com/Kostadinosk/cz-deck) | Manage your Cardputer from your phone | Android |
+| **CZ Deck Link** (this one) | Gets the Cardputer ready for CZ Deck | Cardputer Zero |
 
 ## Licence
 

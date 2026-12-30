@@ -11,8 +11,8 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v0.2.0 >/dev/null 2>&1; then
-            gh release upload v0.2.0 dist/cz-deck-link_0.2.0_arm64.deb --clobber
+          if gh release view v1.0 >/dev/null 2>&1; then
+            gh release upload v1.0 dist/cz-deck-link_1.0_arm64.deb --clobber
           else
-            gh release create v0.2.0 dist/cz-deck-link_0.2.0_arm64.deb --target "$GITHUB_SHA" --title "CZ Deck Link 0.2.0" --notes "Gets the Cardputer ready for the CZ Deck Android app. Not yet tested on a real Cardputer."
+            gh release create v1.0 dist/cz-deck-link_1.0_arm64.deb --target "$GITHUB_SHA" --title "CZ Deck Link 1.0" --notes "Gets the Cardputer ready for the CZ Deck Android app. Not yet tested on a real Cardputer."
           fi

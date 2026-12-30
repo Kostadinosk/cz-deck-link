@@ -9,7 +9,7 @@ chmod 0755 "$STAGE"
 trap 'rm -rf "$STAGE"' EXIT
 
 mkdir -p "$OUT" "$STAGE/DEBIAN" "$STAGE/usr/bin" "$STAGE/usr/lib/$NAME/czdecklink" "$STAGE/usr/lib/$NAME/scripts" \
-  "$STAGE/usr/share/APPLaunch/applications" "$STAGE/usr/share/APPLaunch/icons" "$STAGE/usr/share/doc/$NAME"
+  "$STAGE/usr/share/APPLaunch/applications" "$STAGE/usr/share/APPLaunch/share/images" "$STAGE/usr/share/doc/$NAME"
 install -m 644 "$DIR"/czdecklink/*.py "$STAGE/usr/lib/$NAME/czdecklink/"
 for f in setup_bt.sh bt_bridge.py setup_usb.sh remove_bt.sh remove_usb.sh; do
   install -m 644 "$DIR/scripts/$f" "$STAGE/usr/lib/$NAME/scripts/$f"
@@ -23,14 +23,14 @@ from czdecklink.app import main
 raise SystemExit(main())
 EOF
 chmod 0755 "$STAGE/usr/bin/$NAME"
-install -m 644 "$DIR/packaging/icon.png" "$STAGE/usr/share/APPLaunch/icons/$NAME.png"
+install -m 644 "$DIR/packaging/icon.png" "$STAGE/usr/share/APPLaunch/share/images/$NAME.png"
 cat > "$STAGE/usr/share/APPLaunch/applications/$NAME.desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=CZ Deck Link
 Comment=Connect the CZ Deck phone app
 Exec=/usr/bin/$NAME
-Icon=icons/$NAME.png
+Icon=share/images/$NAME.png
 Terminal=false
 Categories=System;
 EOF

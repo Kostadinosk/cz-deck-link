@@ -44,7 +44,7 @@ def png(path: Path, bgra: bytes) -> None:
 
 if __name__ == "__main__":
     icon(ROOT / "packaging" / "store-icon.png", 256)
-    icon(ROOT / "packaging" / "icon.png", 64)
+    icon(ROOT / "packaging" / "icon.png", 100)
     # Example values, not a real device.
     example = system.Status(
         "cardputerzero.local", "pi", ["192.168.1.42"], True, True, False,

@@ -13,7 +13,7 @@
 [![Issues](https://img.shields.io/github/issues/Kostadinosk/cz-deck-link)](https://github.com/Kostadinosk/cz-deck-link/issues)
 [![Last commit](https://img.shields.io/github/last-commit/Kostadinosk/cz-deck-link)](https://github.com/Kostadinosk/cz-deck-link/commits/main)
 
-![Version](https://img.shields.io/badge/version-0.2.0-brightgreen)
+![Version](https://img.shields.io/badge/version-1.0-brightgreen)
 ![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue)
 ![Platform](https://img.shields.io/badge/Cardputer%20Zero-arm64-teal)
 ![Python](https://img.shields.io/badge/python-3.9%2B-yellow?logo=python&logoColor=white)
@@ -28,8 +28,8 @@
 On the Cardputer Zero:
 
 ```bash
-wget https://raw.githubusercontent.com/Kostadinosk/cz-deck-link/main/dist/cz-deck-link_0.2.0_arm64.deb
-sudo apt install ./cz-deck-link_0.2.0_arm64.deb
+wget https://raw.githubusercontent.com/Kostadinosk/cz-deck-link/main/dist/cz-deck-link_1.0_arm64.deb
+sudo apt install ./cz-deck-link_1.0_arm64.deb
 ```
 
 Then open **CZ Deck Link** from the launcher and [CZ Deck](https://github.com/Kostadinosk/cz-deck) on your phone.

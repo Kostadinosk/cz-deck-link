@@ -72,4 +72,4 @@ Neither this program nor its Bluetooth and USB setup has been tested on a real C
 
 ## Licence
 
-Copyright (C) 2026 Konstantinos Kourtis. GPL-3.0-or-later; see [LICENSE](LICENSE).
+Copyright (C) 2027 Konstantinos Kourtis. GPL-3.0-or-later; see [LICENSE](LICENSE).

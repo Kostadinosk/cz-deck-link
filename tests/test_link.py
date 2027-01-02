@@ -201,7 +201,7 @@ class Package(Sandbox):
         subprocess.run(["dpkg-deb", "-x", str(self.tmp / f"cz-deck-link_{__version__}_arm64.deb"), str(out)], check=True)
         notice = (out / "usr/share/doc/cz-deck-link/copyright").read_text()
         self.assertIn("GPL-3.0-or-later", notice)
-        self.assertIn("Copyright: 2026 Konstantinos Kourtis", notice)
+        self.assertIn("Copyright: 2027 Konstantinos Kourtis", notice)
         self.assertEqual(json.loads((ROOT / "app-builder.json").read_text())["store"]["author"]["display_name"], "Konstantinos Kourtis")
         self.assertIn("/usr/share/common-licenses/GPL-3", notice)
         self.assertIn("GNU GENERAL PUBLIC LICENSE", (ROOT / "LICENSE").read_text())

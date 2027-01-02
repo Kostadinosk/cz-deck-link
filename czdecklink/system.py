@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 Konstantinos Kourtis
+# Copyright (C) 2027 Konstantinos Kourtis
 """What the phone needs to know about this device, and the setup steps it can switch on."""
 
 from __future__ import annotations
